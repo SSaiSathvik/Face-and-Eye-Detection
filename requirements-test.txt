@@ -1,1 +1,1 @@
-scikit-image==0.26.0
+# Demo and tests use only OpenCV and the NumPy dependency bundled with its installation.

@@ -1,20 +1,20 @@
 # Real-time Face and Eye Detection
 
-[![Verify detection](https://github.com/SSaiSathvik/Face-and-Eye-Detection/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Face-and-Eye-Detection/actions/workflows/check.yml)
+[![Verification](https://github.com/SSaiSathvik/Face-and-Eye-Detection/actions/workflows/check.yml/badge.svg)](https://github.com/SSaiSathvik/Face-and-Eye-Detection/actions/workflows/check.yml) ![Stack](https://img.shields.io/badge/Python-OpenCV-494484) [![Try the detector](https://img.shields.io/badge/Try%20the%20detector-166564)](https://ssaisathvik.github.io/#vision)
 
 A Python and OpenCV application that finds frontal faces, eyes and smiles in a webcam feed, a local video or a still image. It runs on the CPU with the Haar cascades included in OpenCV.
 
 ## What changes when you resize a photo?
 
-The same detector processed the same photograph twice. At **400 × 400** it found a face, two eyes and a smile. At **512 × 512** it missed the smile.
+The same Haar cascades processed a [synthetic portrait of a fictional Indian man](examples/portrait.jpg) at two resolutions. The detector found one face and two eyes in both images. At 320 pixels it also drew a second, incorrect smile box.
 
-| 400 × 400 · 4 detections | 512 × 512 · 3 detections |
+| 400 × 400 · 4 boxes | 320 × 320 · 5 boxes |
 |:---:|:---:|
-| ![Blue face, green eyes and red smile boxes](examples/astronaut-400.jpg) | ![The same portrait without a smile box](examples/astronaut-512.jpg) |
+| ![One face, two eyes and one smile](examples/portrait-400.jpg) | ![Same man with an extra smile detection](examples/portrait-320.jpg) |
 
-The blue box marks a face, green boxes mark eyes and red boxes mark potential smiles. Resizing changes the pixel patterns examined at each scale. This example illustrates sensitivity to scale. It does not measure accuracy or indicate how a person feels.
+Blue outlines mark faces, green marks eyes and red marks possible smiles. These are outputs from the Python demo with OpenCV 4.12. Browser resizing can give different results. This single example illustrates scale sensitivity and cannot establish accuracy or indicate how a person feels.
 
-Photo credit: NASA, astronaut Eileen Collins, via [scikit-image](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut). The example images contain OpenCV annotations.
+The sample portrait was generated with OpenAI image generation. OpenCV draws the detection boxes.
 
 ## Run locally
 
@@ -63,7 +63,6 @@ The eye cascade uses OpenCV defaults. A missed face also prevents eye and smile 
 After installing the runtime requirements:
 
 ```bash
-python -m pip install -r requirements-test.txt
 python demo.py
 python -m unittest -v
 ```
