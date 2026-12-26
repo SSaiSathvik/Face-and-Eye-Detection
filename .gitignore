@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+faces/
+output/
+*.avi
+*.mp4
+.DS_Store
